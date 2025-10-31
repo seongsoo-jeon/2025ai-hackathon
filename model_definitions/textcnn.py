@@ -11,7 +11,7 @@ class TextCNN(nn.Module):
         embedding_dim: int = 128,
         num_filters: int = 64,
         filter_sizes: List[int] = [3, 4, 5],
-        dropout: float = 0.8,
+        dropout: float = 0.5,
         padding_idx: int = 0,
     ) -> None:
         super().__init__()

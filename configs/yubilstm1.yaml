@@ -1,11 +1,11 @@
 # BiLSTM 모델 학습 설정
 
 # 학습 하이퍼파라미터
-epochs: 10
-batch_size: 32
+epochs: 15
+batch_size: 16
 lr: 0.001
-weight_decay: 0.01
-max_len: 2048
+weight_decay: 0.02
+max_len: 1024
 patience: 3
 num_workers: 0
 
@@ -19,6 +19,7 @@ model:
   hidden_size: 128
   num_layers: 2
   dropout: 0.5
+
 
 augmentation:
   enable: true        # 증강 사용 여부

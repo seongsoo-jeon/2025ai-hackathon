@@ -15,7 +15,7 @@ class BiLSTM(nn.Module):
         embedding_dim: int = 128,
         hidden_size: int = 128,
         num_layers: int = 1,
-        dropout: float = 0.3,
+        dropout: float = 0.5,
         padding_idx: int = 0,
     ) -> None:
         super().__init__()

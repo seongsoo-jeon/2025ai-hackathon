@@ -12,7 +12,7 @@ from tqdm import tqdm
 
 from model_definitions import MODEL_REGISTRY
 from utils.dataset import build_dataloaders
-from utils.augmentation import apply_augmentation
+from utils.yuaugmentation import apply_augmentation
 from sklearn.metrics import precision_score, recall_score, f1_score
 
 logging.basicConfig(
@@ -28,15 +28,18 @@ def load_config(config_path: str):
     return config
 
 
-def train_one_epoch(model, train_loader, optimizer, criterion, device, max_norm=5.0):
+def train_one_epoch(model, train_loader, optimizer, criterion, device, aug_config: dict = None, max_norm=5.0):
+    """한 에폭 학습"""
     model.train()
     running_loss = 0.0
     total_examples = 0
-    
+    if aug_config is None:
+        aug_config = {'enable': False}
+
     pbar = tqdm(train_loader, desc="Training")
     for batch in pbar:
         inputs, lengths, labels = batch
-        inputs, lengths, labels = apply_augmentation(inputs, lengths, labels)
+        inputs, lengths, labels = apply_augmentation(inputs, lengths, labels, **aug_config)
         inputs = inputs.to(device)
         lengths = lengths.to(device)
         labels = labels.to(device)
@@ -46,6 +49,7 @@ def train_one_epoch(model, train_loader, optimizer, criterion, device, max_norm=
         loss = criterion(logits, labels)
         loss.backward()
         
+        # Gradient clipping
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
         
         optimizer.step()
@@ -56,8 +60,7 @@ def train_one_epoch(model, train_loader, optimizer, criterion, device, max_norm=
         pbar.set_postfix({'loss': loss.item()})
     
     return running_loss / max(total_examples, 1)
-
-
+    
 def evaluate(model, val_loader, criterion, device):
     model.eval()
     total_loss = 0.0

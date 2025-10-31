@@ -4,8 +4,8 @@
 epochs: 50
 batch_size: 16
 lr: 0.001
-weight_decay: 0.01
-max_len: 512
+weight_decay: 0.02
+max_len: 1024
 patience: 3
 num_workers: 0
 

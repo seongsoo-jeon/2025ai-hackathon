@@ -41,13 +41,6 @@ def load_raw_dataset(path: Path) -> pd.DataFrame:
 
     print("path name: ", str(path.name))
 
-    if 'dataset_1.csv' in path.name:
-        logger.warning(
-            "Applying 'No-Title' augmentation to dataset_1 (simulating dataset_3)"
-        )
-        # title 컬럼 자체를 빈 문자열로 덮어쓰기
-        df['title'] = ""
-
     if 'label' not in df.columns:
         raise ValueError(f"{path.name} must contain 'label' column")
     
@@ -222,6 +215,7 @@ Examples:
             
             logger.info(f"--- Processing dataset: {dataset_id} ---")
             df = load_raw_dataset(path)
+            df = df.sample(n=500, random_state=args.seed)
             
             train_df, val_df = split_dataset(
                 df, 
@@ -231,10 +225,13 @@ Examples:
             
             if dataset_id == '1':
                 logger.warning(
-                    "Applying 'No-Title' augmentation to VALIDATION split of dataset_1."
+                    "Applying 'No-Title' augmentation to val,train dataset split of dataset_1."
                 )
+                train_df = train_df.copy() 
+                train_df['title'] = ""
                 val_df = val_df.copy() 
                 val_df['title'] = ""
+
 
             all_train_dfs.append(train_df)
             all_val_dfs.append(val_df)

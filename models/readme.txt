@@ -19,4 +19,18 @@ bilstm := epoch 7: valid_accuracy: 0.6000, configs: bilstm.yaml, train: train.py
 bilstm := epoch 4: valid_accuracy: 0.5800, configs: bilstm.yaml, train: train.py, test: 60.58% (dataset1(250개), dataset_2, 3, masking적용, dropout=0.5, max_len=512)
 bilstm := epoch 10: valid_accuracy: 0.6800, configs: bilstm.yaml, train: train.py, test: 56.99% (dataset1(250개), dataset_2, 3, masking적용, dropout=0.5, max_len=1024)
 bilstm := epoch 10: valid_accuracy: 0.5800, configs: bilstm.yaml, train: train.py, test: 60.24% (dataset1(250개), dataset_2, 3, masking적용, dropout=0.5, max_len=1024, bs=16)
+bilstm := epoch 4: valid_accuracy: 0.6267, configs: bilstm.yaml, train: train.py, test: 61.23% (dataset1(250개), dataset_2, 3, masking적용, dropout=0.5, max_len=512, bs=16)
+bilstm := epoch 4: valid_accuracy: 0.6000, configs: bilstm.yaml, train: train.py, test: % (dataset1(250개), dataset_2, 3, masking적용, dropout=0.5, max_len=512, bs=2)
 bilstm := epoch 6: vaild_accuracy: 0.9871, configs: yubilstm.yaml, train: yutrain.py, test: 56.08% (2500, dataset123, rm dataset1's title, bs=16)
+bilstm := epoch 5: vaild_accuracy: 0.1779, configs: yubilstm.yaml, train: yutrain.py, test: 56.40% (2500, dataset123, rm dataset1's title in trainset, bs=16)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:61.35% (t,v2, no mask, dropout=0.5, max_len=512, bs=16)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:60.77% (t,v2, masking, dropout=0.5, max_len=1024, bs=16)
+textcnnattn := epoch 8: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:61.79% (t,v2, masking, dropout=0.5, max_len=2048, bs=16) weight decay = 0.01
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:62.98% (t,v2, masking, dropout=0.5, max_len=2048, bs=16, weight decay=0.02)
+bilstm := epoch 5: vaild_accuracy: 0.9857, configs: yubilstm.yaml, train: yutrain.py, test: 56.96% (1024, dataset123, rm dataset1's title, bs=16, wd=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:62.98% (t,v2, masking, dropout=0.5, max_len=512, bs=16, weight decay=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:62.98% (t,v2, masking, dropout=0.5, max_len=2048, bs=8, weight decay=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:60.61% (t,v2, masking, dropout=0.5, max_len=2500, bs=8, weight decay=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:66.60% (t,v2, masking, dropout=0.5, max_len=2048, bs=4, weight decay=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:60% (t,v2, masking, dropout=0.5, max_len=2048, bs=2, weight decay=0.02) emb_dim=128
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:% (t,v2, masking, dropout=0.5, max_len=2048, bs=4, weight decay=0.02, emb_dim=64)
