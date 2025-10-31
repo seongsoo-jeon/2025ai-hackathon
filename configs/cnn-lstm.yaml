@@ -1,0 +1,33 @@
+# CnnBiLSTM 모델 및 학습 설정
+
+# === 데이터 설정 ===
+data:
+  train_path: "data/train.csv"
+  val_path: "data/validation.csv"
+  text_fields: ["title", "text"]
+
+# === 모델 하이퍼파라미터 ===
+model:
+  embedding_dim: 128
+  cnn_out_channels: 64    
+  cnn_kernel_size: 3      
+  pool_size: 2           
+  lstm_hidden_size: 128     
+  num_lstm_layers: 1
+  dropout_rate: 0.2         
+
+# === 학습 하이퍼파라미터 ===
+batch_size: 32
+epochs: 50
+lr: 0.001                 
+patience: 5            
+
+# === 전처리 및 기타 설정 ===
+max_len: 256
+max_vocab_size: 20000
+num_workers: 4
+
+# === 출력 설정 ===
+output:
+  model_dir: "models"
+  log_dir: "logs"
