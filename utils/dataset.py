@@ -66,6 +66,7 @@ def compose_record_text(row: pd.Series, text_fields: List[str]) -> str:
 def read_csv_file(path: Path) -> pd.DataFrame:
     """CSV 파일을 읽어서 DataFrame으로 반환"""
     # 다양한 구분자 시도
+    print("dataset path: ", str(path))
     try:
         df = pd.read_csv(path, encoding='utf-8', sep=',')
     except:

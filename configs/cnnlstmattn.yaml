@@ -2,8 +2,8 @@
 
 # === 데이터 설정 ===
 data:
-  train_path: "data/train.csv"
-  val_path: "data/validation.csv"
+  train_path: "data/train1.csv"
+  val_path: "data/validation1.csv"
   text_fields: ["title", "text"]
 
 # === 모델 하이퍼파라미터 ===

@@ -1,8 +1,8 @@
-epochs: 15
+epochs: 10
 batch_size: 32
 lr: 0.001
 weight_decay: 0.01
-max_len: 3000
+max_len: 1024
 patience: 3
 num_workers: 0
 
@@ -12,11 +12,11 @@ model:
   embedding_dim: 128
   num_filters: 128
   filter_sizes: [3, 4, 5]
-  dropout: 0.6
+  #dropout: 0.8
 
 data:
-  train_path: "data/train.csv"
-  val_path: "data/validation.csv"
+  train_path: "data/train2.csv"
+  val_path: "data/validation2.csv"
   text_fields: ["title", "text"]
 
 output:

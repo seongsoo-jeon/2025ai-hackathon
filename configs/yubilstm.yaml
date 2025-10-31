@@ -2,9 +2,9 @@
 
 # 학습 하이퍼파라미터
 epochs: 15
-batch_size: 32
+batch_size: 16
 lr: 0.001
-weight_decay: 0.01
+weight_decay: 0.02
 max_len: 2500
 patience: 3
 num_workers: 0
@@ -15,10 +15,10 @@ min_freq: 1
 
 # 모델 하이퍼파라미터
 model:
-  embedding_dim: 128
+  embedding_dim: 128s
   hidden_size: 128
   num_layers: 2
-  dropout: 0.6
+  dropout: 0.5
 
 # 데이터 경로
 data:

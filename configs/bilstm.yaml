@@ -1,10 +1,11 @@
 # BiLSTM 모델 학습 설정
 
 # 학습 하이퍼파라미터
-epochs: 10
-batch_size: 32
+epochs: 50
+batch_size: 16
 lr: 0.001
-max_len: 256
+weight_decay: 0.01
+max_len: 512
 patience: 3
 num_workers: 0
 
@@ -16,13 +17,20 @@ min_freq: 1
 model:
   embedding_dim: 128
   hidden_size: 128
-  num_layers: 1
-  dropout: 0.3
+  num_layers: 2
+  #dropout: 0.2
+
+augmentation:
+  enable: true        # 증강 사용 여부
+  method: "word_dropout" # 사용할 기법
+  p: 0.1             # 단어를 마스킹할 확률 (10%)
+  unk_idx: 1          # Vocab의 <unk> 토큰 ID
+  pad_idx: 0          # Vocab의 <pad> 토큰 ID
 
 # 데이터 경로
 data:
-  train_path: "data/train.csv"
-  val_path: "data/validation.csv"
+  train_path: "data/train2.csv"
+  val_path: "data/validation2.csv"
   text_fields: ["title", "text"]
 
 # 출력 설정

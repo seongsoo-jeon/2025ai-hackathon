@@ -20,6 +20,13 @@ model:
   num_layers: 2
   dropout: 0.5
 
+augmentation:
+  enable: true        # 증강 사용 여부
+  method: "word_dropout" # 사용할 기법
+  p: 0.1              # 단어를 마스킹할 확률 (10%)
+  unk_idx: 1          # Vocab의 <unk> 토큰 ID
+  pad_idx: 0          # Vocab의 <pad> 토큰 ID
+
 # 데이터 경로
 data:
   train_path: "data/train.csv"

@@ -10,16 +10,16 @@ from model_definitions.bilstm import BiLSTM
 from model_definitions.cnnlstm import CnnBiLSTM
 from model_definitions.cnnlstmattn import CnnBiLSTMAttention
 from model_definitions.textcnn import TextCNN
+from model_definitions.textcnnattn import TextCnnAttention
 # 모델 레지스트리: 모델 이름 -> 모델 클래스
 MODEL_REGISTRY = {
     "bilstm": BiLSTM,
+    "bilstmj": BiLSTM,
     "cnnlstm" : CnnBiLSTM,
     "cnnlstmattn" : CnnBiLSTMAttention,
-    "textcnn" : TextCNN
-    # 새로운 모델 추가 예시:
-    # "transformer": TransformerModel,
-    # "cnn": CNNModel,
+    "textcnn" : TextCNN,
+    "textcnnattn": TextCnnAttention
 }
 
-__all__ = ["MODEL_REGISTRY", "BiLSTM", "CnnBiLSTM", "CnnBiLSTMAttention", "TextCNN"]
+__all__ = ["MODEL_REGISTRY", "CnnBiLSTM", "BiLSTM", "CnnBiLSTMAttention", "TextCNN", "TextCnnAttention"]
 
