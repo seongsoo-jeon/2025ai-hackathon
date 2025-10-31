@@ -1,0 +1,24 @@
+epochs: 15
+batch_size: 32
+lr: 0.001
+weight_decay: 0.01
+max_len: 3000
+patience: 3
+num_workers: 0
+
+max_vocab_size: 20000
+
+model:
+  embedding_dim: 128
+  num_filters: 128
+  filter_sizes: [3, 4, 5]
+  dropout: 0.6
+
+data:
+  train_path: "data/train.csv"
+  val_path: "data/validation.csv"
+  text_fields: ["title", "text"]
+
+output:
+  model_dir: "models"
+  log_dir: "logs"
