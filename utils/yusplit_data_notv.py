@@ -215,7 +215,8 @@ Examples:
             
             logger.info(f"--- Processing dataset: {dataset_id} ---")
             df = load_raw_dataset(path)
-            df = df.sample(n=500, random_state=args.seed)
+            n_samples = min(len(df), 1200)
+            df = df.sample(n=n_samples, random_state=args.seed)
             
             train_df, val_df = split_dataset(
                 df, 
@@ -223,14 +224,15 @@ Examples:
                 seed=args.seed
             )
             
-            if dataset_id == '1':
+            if dataset_id == '3':
                 logger.warning(
-                    "Applying 'No-Title' augmentation to val,train dataset split of dataset_1."
+                    "Applying 'No-Title' augmentation to 'title' of dataset_3."
                 )
                 train_df = train_df.copy() 
-                train_df['title'] = ""
-                val_df = val_df.copy() 
-                val_df['title'] = ""
+                train_df['title'] = train_df['text']
+                train_df['text'] = ""
+                # val_df = val_df.copy() 
+                # val_df['title'] = ""
 
 
             all_train_dfs.append(train_df)

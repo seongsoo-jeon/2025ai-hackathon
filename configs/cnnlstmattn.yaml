@@ -2,13 +2,13 @@
 
 # === 데이터 설정 ===
 data:
-  train_path: "data/train1.csv"
-  val_path: "data/validation1.csv"
+  train_path: "data/train2.csv"
+  val_path: "data/validation2.csv"
   text_fields: ["title", "text"]
 
 # === 모델 하이퍼파라미터 ===
 model:
-  embedding_dim: 1024
+  embedding_dim: 256
   cnn_out_channels: 64    
   cnn_kernel_size: 3      
   pool_size: 2           
@@ -17,14 +17,14 @@ model:
   dropout_rate: 0.5      
 
 # === 학습 하이퍼파라미터 ===
-batch_size: 32
+batch_size: 16
 epochs: 50
 lr: 0.001
-weight_decay: 0.01               
-patience: 5            
+weight_decay: 0.02        
+patience: 3   
 
 # === 전처리 및 기타 설정 ===
-max_len: 512
+max_len: 2048
 max_vocab_size: 20000
 num_workers: 0
 

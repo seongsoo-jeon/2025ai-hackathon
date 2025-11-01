@@ -1,5 +1,5 @@
 epochs: 50
-batch_size: 4
+batch_size: 6
 lr: 0.001
 weight_decay: 0.02
 max_len: 2048
@@ -9,10 +9,10 @@ num_workers: 0
 max_vocab_size: 20000
 
 model:
-  embedding_dim: 64
+  embedding_dim: 128
   num_filters: 128
   filter_sizes: [3, 4, 5]
-  #dropout: 0.8
+  dropout: 0.5
 
 data:
   train_path: "data/train2.csv"
@@ -22,7 +22,7 @@ data:
 augmentation:
   enable: true        # 증강 사용 여부
   method: "word_dropout" # 사용할 기법
-  p: 0.1              # 단어를 마스킹할 확률 (10%)
+  p: 0.01              # 단어를 마스킹할 확률 (10%)
   unk_idx: 1          # Vocab의 <unk> 토큰 ID
   pad_idx: 0          # Vocab의 <pad> 토큰 ID
 

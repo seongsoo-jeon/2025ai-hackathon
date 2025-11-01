@@ -11,6 +11,10 @@ from model_definitions.cnnlstm import CnnBiLSTM
 from model_definitions.cnnlstmattn import CnnBiLSTMAttention
 from model_definitions.textcnn import TextCNN
 from model_definitions.textcnnattn import TextCnnAttention
+from model_definitions.emb import EmbeddingBagModel
+from model_definitions.bilstmattn import BiLSTMAttention
+
+
 # 모델 레지스트리: 모델 이름 -> 모델 클래스
 MODEL_REGISTRY = {
     "bilstm": BiLSTM,
@@ -18,8 +22,10 @@ MODEL_REGISTRY = {
     "cnnlstm" : CnnBiLSTM,
     "cnnlstmattn" : CnnBiLSTMAttention,
     "textcnn" : TextCNN,
-    "textcnnattn": TextCnnAttention
+    "textcnnattn": TextCnnAttention,
+    "emb": EmbeddingBagModel,
+    "bilstmattn": BiLSTMAttention
 }
 
-__all__ = ["MODEL_REGISTRY", "CnnBiLSTM", "BiLSTM", "CnnBiLSTMAttention", "TextCNN", "TextCnnAttention"]
+__all__ = ["MODEL_REGISTRY", "CnnBiLSTM", "BiLSTM", "CnnBiLSTMAttention", "TextCNN", "TextCnnAttention", "EmbeddingBagModel", "BiLSTMAttention"]
 

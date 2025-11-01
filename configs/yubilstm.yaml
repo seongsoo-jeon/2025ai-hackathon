@@ -1,12 +1,12 @@
 # BiLSTM 모델 학습 설정
 
 # 학습 하이퍼파라미터
-epochs: 15
-batch_size: 16
+epochs: 30
+batch_size: 8
 lr: 0.001
-weight_decay: 0.02
+weight_decay: 0.01
 max_len: 1024
-patience: 3
+patience: 6
 num_workers: 0
 
 # Vocabulary 설정
@@ -15,8 +15,8 @@ min_freq: 1
 
 # 모델 하이퍼파라미터
 model:
-  embedding_dim: 128
-  hidden_size: 128
+  embedding_dim: 64
+  hidden_size: 64
   num_layers: 2
   dropout: 0.5
 
