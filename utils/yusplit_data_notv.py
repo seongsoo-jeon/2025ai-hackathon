@@ -215,8 +215,8 @@ Examples:
             
             logger.info(f"--- Processing dataset: {dataset_id} ---")
             df = load_raw_dataset(path)
-            n_samples = min(len(df), 1200)
-            df = df.sample(n=n_samples, random_state=args.seed)
+            # n_samples = min(len(df), 1200)
+            # df = df.sample(n=n_samples, random_state=args.seed)
             
             train_df, val_df = split_dataset(
                 df, 

@@ -36,4 +36,6 @@ textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: te
 textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:% (t,v2, masking, dropout=0.5, max_len=2048, bs=4, weight decay=0.02, emb_dim=64)
 bilstm := epoch 5: vaild_accuracy: 0.9857, configs: yubilstm1.yaml, train: yutrain.py, test: % (1024, dataset123, rm dataset1's title, bs=16, wd=0.02)
 textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:65.37% (t,v2, masking, dropout=0.2, max_len=2048, bs=16, weight decay=0.02)
+textcnnattn := epoch 7: valid_accuracy: 0.6267, configs: textcnn.yaml, train: textcnn_train.py, test:68.42% (t,v2, masking, dropout=0.5, max_len=2048, bs=7, weight decay=0.02)
 bilstmattn := epoch 9: vaild_accuracy: 0.7083, configs: bilstmat.yaml, train: yutrain.py, test: 59.46% (1024, dataset123, bs=8, wd=0.01, patience=6)
+

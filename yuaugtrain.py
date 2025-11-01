@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 
 import torch
+import random
+import numpy as np
 import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import ReduceLROnPlateau
@@ -125,6 +127,10 @@ def train_model(model_name: str, config_path: str, device: str = None):
     aug_config = config.get('augmentation', {'enable': False})
     if aug_config.get('enable', False):
         logger.info(f"Data augmentation enabled: {aug_config}")
+    seed = config.get('seed', 42)
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
     
     train_loader, val_loader, vocab, tokenizer = build_dataloaders(
         train_path=train_path,

@@ -5,9 +5,10 @@ epochs: 30
 batch_size: 32
 lr: 0.001
 weight_decay: 0.01
-max_len: 512
+max_len: 2048
 patience: 4
 num_workers: 0
+seed: 42
 
 # Vocabulary 설정
 max_vocab_size: 20000
@@ -19,6 +20,13 @@ model:
   hidden_size: 128
   num_layers: 2
   dropout: 0.5
+
+augmentation:
+  enable: true        # 증강 사용 여부
+  method: "word_dropout" # 사용할 기법
+  p: 0.2              # 단어를 마스킹할 확률 (20%)
+  unk_idx: 1          # Vocab의 <unk> 토큰 ID
+  pad_idx: 0          # Vocab의 <pad> 토큰 ID
 
 # 데이터 경로
 data:

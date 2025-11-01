@@ -28,7 +28,7 @@ def apply_augmentation(
     # --- Word Dropout (Token Masking) ---
     
     # 1. (batch_size, max_len) 모양의 랜덤 확률 텐서 생성 (0~1 사이)
-    prob_mask = torch.rand(inputs.shape, device=inputs.device, random_state=42)
+    prob_mask = torch.rand(inputs.shape, device=inputs.device)
 
     # 2. 패딩(padding) 영역은 증강(마스킹) 대상에서 제외
     # (batch_size, 1) < (batch_size, max_len)
